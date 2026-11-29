@@ -26,6 +26,27 @@
     text-align: center; border: 0; background: transparent; padding: 3px }
   li button:hover { color: #f9db56 }
   li[hidden] { display: none }
+  .collection-title { margin-bottom: 12px }
+  .collection-title h2 { margin: 0; scroll-margin-top: 12px }
+  .collection-title a { display: inline-flex; align-items: center; min-height: 44px }
+  .pack-link {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    min-height: 44px; max-width: 100%; margin-top: auto; padding: 5px 8px;
+    border: 1px solid #737956; border-radius: 7px; background: #303a2a;
+    color: #ffe69a; text-decoration: none; font-size: 13px; font-weight: 650; line-height: 1.2;
+  }
+  .pack-link:hover { background: #394530; border-color: #ddc77b }
+  .pack-link span + span { flex: none }
+  .collection-pack {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px;
+    min-width: 0; margin: 0 0 14px; padding: 9px 12px;
+    border: 1px solid #737956; border-radius: 9px; background: #222d24;
+  }
+  .collection-pack legend { padding: 0 5px; color: #ffebaa; font-weight: 650 }
+  .collection-pack button { min-height: 44px; border-color: #a08e58; color: #ffe69a }
+  .collection-pack output { flex-basis: 100%; margin: 0 }
+  .collection-pack output:empty { display: none }
+  .actions .pack-link { font-size: 14px }
   strong { line-height: 1.25 }
   small { font-size: 13px; color: #d8d8bc }
   i { width: 80px; height: 54px; align-self: center; display: block;
@@ -136,7 +157,9 @@
 <option>VIP</option>
 <option>Модераторы</option>
 </select></label>
-<section data-group="Базовые"><h2>Базовые</h2><ul>
+<section data-group="Базовые" data-collection="basic"><div class="collection-title"><h2 tabindex="-1">Базовые</h2>
+</div>
+<ul>
 <li><button type="button" data-hat="Мухомор" data-price="" data-access="Доступна всем" aria-label="Примерить Мухомор"><i aria-hidden="true" style="background-position:0px 0px"></i><strong>Мухомор</strong><small>Доступна всем</small></button></li>
 <li><button type="button" data-hat="В горошек" data-price="" data-access="Доступна всем" aria-label="Примерить В горошек"><i class="rendered" aria-hidden="true" style="background-position:0px 0px"></i><strong>В горошек</strong><small>Доступна всем</small></button></li>
 <li><button type="button" data-hat="Лисичка" data-price="" data-access="Доступна всем" aria-label="Примерить Лисичка"><i aria-hidden="true" style="background-position:-80px 0px"></i><strong>Лисичка</strong><small>Доступна всем</small></button></li>
@@ -150,10 +173,10 @@
 <li><button type="button" data-hat="Зебра" data-price="" data-access="Доступна всем" aria-label="Примерить Зебра"><i aria-hidden="true" style="background-position:-400px -54px"></i><strong>Зебра</strong><small>Доступна всем</small></button></li>
 <li><button type="button" data-hat="Снежинка" data-price="" data-access="Доступна всем" aria-label="Примерить Снежинка"><i aria-hidden="true" style="background-position:-480px -54px"></i><strong>Снежинка</strong><small>Доступна всем</small></button></li>
 <li><button type="button" data-hat="Киви" data-price="" data-access="Доступна всем" aria-label="Примерить Киви"><i aria-hidden="true" style="background-position:-560px -54px"></i><strong>Киви</strong><small>Доступна всем</small></button></li>
-<li><button type="button" data-hat="Марио" data-price="" data-access="Доступна всем" aria-label="Примерить Марио"><i aria-hidden="true" style="background-position:-320px -324px"></i><strong>Марио</strong><small>Доступна всем</small></button></li>
-<li><button type="button" data-hat="Соник" data-price="" data-access="Доступна всем" aria-label="Примерить Соник"><i aria-hidden="true" style="background-position:-640px -324px"></i><strong>Соник</strong><small>Доступна всем</small></button></li>
-<li><button type="button" data-hat="Губка Боб" data-price="" data-access="Доступна всем" aria-label="Примерить Губка Боб"><i aria-hidden="true" style="background-position:-160px -378px"></i><strong>Губка Боб</strong><small>Доступна всем</small></button></li>
-<li><button type="button" data-hat="Чебурашка" data-price="" data-access="Доступна всем" aria-label="Примерить Чебурашка"><i aria-hidden="true" style="background-position:-240px -378px"></i><strong>Чебурашка</strong><small>Доступна всем</small></button></li>
+<li><button type="button" data-hat="Марио" data-price="" data-access="Доступна всем" data-source-pack="Видеосалон 1" data-source-collection="video-1" aria-label="Примерить Марио"><i aria-hidden="true" style="background-position:-320px -324px"></i><strong>Марио</strong><small>Доступна всем</small></button><a class="pack-link" href="?collection=video-1" data-collection-link="video-1" aria-label="Открыть пак «Видеосалон 1» от шляпки «Марио»"><span>Видеосалон 1</span><span aria-hidden="true">→</span></a></li>
+<li><button type="button" data-hat="Соник" data-price="" data-access="Доступна всем" data-source-pack="Видеосалон 1" data-source-collection="video-1" aria-label="Примерить Соник"><i aria-hidden="true" style="background-position:-640px -324px"></i><strong>Соник</strong><small>Доступна всем</small></button><a class="pack-link" href="?collection=video-1" data-collection-link="video-1" aria-label="Открыть пак «Видеосалон 1» от шляпки «Соник»"><span>Видеосалон 1</span><span aria-hidden="true">→</span></a></li>
+<li><button type="button" data-hat="Губка Боб" data-price="" data-access="Доступна всем" data-source-pack="Видеосалон 2" data-source-collection="video-2" aria-label="Примерить Губка Боб"><i aria-hidden="true" style="background-position:-160px -378px"></i><strong>Губка Боб</strong><small>Доступна всем</small></button><a class="pack-link" href="?collection=video-2" data-collection-link="video-2" aria-label="Открыть пак «Видеосалон 2» от шляпки «Губка Боб»"><span>Видеосалон 2</span><span aria-hidden="true">→</span></a></li>
+<li><button type="button" data-hat="Чебурашка" data-price="" data-access="Доступна всем" data-source-pack="Видеосалон 2" data-source-collection="video-2" aria-label="Примерить Чебурашка"><i aria-hidden="true" style="background-position:-240px -378px"></i><strong>Чебурашка</strong><small>Доступна всем</small></button><a class="pack-link" href="?collection=video-2" data-collection-link="video-2" aria-label="Открыть пак «Видеосалон 2» от шляпки «Чебурашка»"><span>Видеосалон 2</span><span aria-hidden="true">→</span></a></li>
 <li><button type="button" data-hat="Красная" data-price="" data-access="Доступна всем" aria-label="Примерить Красная"><i aria-hidden="true" style="background-position:-160px -432px"></i><strong>Красная</strong><small>Доступна всем</small></button></li>
 <li><button type="button" data-hat="Оранжевая" data-price="" data-access="Доступна всем" aria-label="Примерить Оранжевая"><i aria-hidden="true" style="background-position:-240px -432px"></i><strong>Оранжевая</strong><small>Доступна всем</small></button></li>
 <li><button type="button" data-hat="Жёлтая" data-price="" data-access="Доступна всем" aria-label="Примерить Жёлтая"><i aria-hidden="true" style="background-position:-320px -432px"></i><strong>Жёлтая</strong><small>Доступна всем</small></button></li>
@@ -161,14 +184,18 @@
 <li><button type="button" data-hat="Голубая" data-price="" data-access="Доступна всем" aria-label="Примерить Голубая"><i aria-hidden="true" style="background-position:-480px -432px"></i><strong>Голубая</strong><small>Доступна всем</small></button></li>
 <li><button type="button" data-hat="Синяя" data-price="" data-access="Доступна всем" aria-label="Примерить Синяя"><i aria-hidden="true" style="background-position:-560px -432px"></i><strong>Синяя</strong><small>Доступна всем</small></button></li>
 <li><button type="button" data-hat="Фиолетовая" data-price="" data-access="Доступна всем" aria-label="Примерить Фиолетовая"><i aria-hidden="true" style="background-position:-640px -432px"></i><strong>Фиолетовая</strong><small>Доступна всем</small></button></li>
-<li><button type="button" data-hat="Кот из Котопса" data-price="" data-access="Доступна всем" aria-label="Примерить Кот из Котопса"><i aria-hidden="true" style="background-position:-400px -648px"></i><strong>Кот из Котопса</strong><small>Доступна всем</small></button></li>
-<li><button type="button" data-hat="Пёс из Котопса" data-price="" data-access="Доступна всем" aria-label="Примерить Пёс из Котопса"><i aria-hidden="true" style="background-position:-480px -648px"></i><strong>Пёс из Котопса</strong><small>Доступна всем</small></button></li>
-<li><button type="button" data-hat="Гренки" data-price="" data-access="Доступна всем" aria-label="Примерить Гренки"><i aria-hidden="true" style="background-position:-480px -540px"></i><strong>Гренки</strong><small>Доступна всем</small></button></li>
-<li><button type="button" data-hat="Крендель" data-price="" data-access="Доступна всем" aria-label="Примерить Крендель"><i aria-hidden="true" style="background-position:-720px -540px"></i><strong>Крендель</strong><small>Доступна всем</small></button></li>
-<li><button type="button" data-hat="Ёлка" data-price="" data-access="Доступна всем" aria-label="Примерить Ёлка"><i aria-hidden="true" style="background-position:-320px -594px"></i><strong>Ёлка</strong><small>Доступна всем</small></button></li>
-<li><button type="button" data-hat="Мандарин" data-price="" data-access="Доступна всем" aria-label="Примерить Мандарин"><i aria-hidden="true" style="background-position:-400px -594px"></i><strong>Мандарин</strong><small>Доступна всем</small></button></li>
+<li><button type="button" data-hat="Кот из Котопса" data-price="" data-access="Доступна всем" data-source-pack="Мемные коты" data-source-collection="meme-cats" aria-label="Примерить Кот из Котопса"><i aria-hidden="true" style="background-position:-400px -648px"></i><strong>Кот из Котопса</strong><small>Доступна всем</small></button><a class="pack-link" href="?collection=meme-cats" data-collection-link="meme-cats" aria-label="Открыть пак «Мемные коты» от шляпки «Кот из Котопса»"><span>Мемные коты</span><span aria-hidden="true">→</span></a></li>
+<li><button type="button" data-hat="Пёс из Котопса" data-price="" data-access="Доступна всем" data-source-pack="Мемные коты" data-source-collection="meme-cats" aria-label="Примерить Пёс из Котопса"><i aria-hidden="true" style="background-position:-480px -648px"></i><strong>Пёс из Котопса</strong><small>Доступна всем</small></button><a class="pack-link" href="?collection=meme-cats" data-collection-link="meme-cats" aria-label="Открыть пак «Мемные коты» от шляпки «Пёс из Котопса»"><span>Мемные коты</span><span aria-hidden="true">→</span></a></li>
+<li><button type="button" data-hat="Гренки" data-price="" data-access="Доступна всем" data-source-pack="Пивной пак" data-source-collection="beer" aria-label="Примерить Гренки"><i aria-hidden="true" style="background-position:-480px -540px"></i><strong>Гренки</strong><small>Доступна всем</small></button><a class="pack-link" href="?collection=beer" data-collection-link="beer" aria-label="Открыть пак «Пивной пак» от шляпки «Гренки»"><span>Пивной пак</span><span aria-hidden="true">→</span></a></li>
+<li><button type="button" data-hat="Крендель" data-price="" data-access="Доступна всем" data-source-pack="Пивной пак" data-source-collection="beer" aria-label="Примерить Крендель"><i aria-hidden="true" style="background-position:-720px -540px"></i><strong>Крендель</strong><small>Доступна всем</small></button><a class="pack-link" href="?collection=beer" data-collection-link="beer" aria-label="Открыть пак «Пивной пак» от шляпки «Крендель»"><span>Пивной пак</span><span aria-hidden="true">→</span></a></li>
+<li><button type="button" data-hat="Ёлка" data-price="" data-access="Доступна всем" data-source-pack="Новогодний пак" data-source-collection="new-year" aria-label="Примерить Ёлка"><i aria-hidden="true" style="background-position:-320px -594px"></i><strong>Ёлка</strong><small>Доступна всем</small></button><a class="pack-link" href="?collection=new-year" data-collection-link="new-year" aria-label="Открыть пак «Новогодний пак» от шляпки «Ёлка»"><span>Новогодний пак</span><span aria-hidden="true">→</span></a></li>
+<li><button type="button" data-hat="Мандарин" data-price="" data-access="Доступна всем" data-source-pack="Новогодний пак" data-source-collection="new-year" aria-label="Примерить Мандарин"><i aria-hidden="true" style="background-position:-400px -594px"></i><strong>Мандарин</strong><small>Доступна всем</small></button><a class="pack-link" href="?collection=new-year" data-collection-link="new-year" aria-label="Открыть пак «Новогодний пак» от шляпки «Мандарин»"><span>Новогодний пак</span><span aria-hidden="true">→</span></a></li>
 </ul></section>
-<section data-group="Мемные коты"><h2>Мемные коты</h2><ul>
+<section data-group="Мемные коты" data-collection="meme-cats"><div class="collection-title"><h2 tabindex="-1">Мемные коты</h2>
+<a href="?collection=basic" data-collection-link="basic">← К базовым</a>
+</div>
+<fieldset class="collection-pack" data-collection-pack="Мемные коты" hidden><legend>Весь пак</legend><small>12 платных шляпок</small><button type="button" data-command="получить Мемные коты">Скопировать команду · <strong>500 ₽</strong></button><output aria-live="polite"></output><textarea hidden readonly aria-label="Команда для чата Twitch"></textarea></fieldset>
+<ul>
 <li hidden><button type="button" data-hat="Грампи Кэт" data-price="50" data-access="50 ₽" aria-label="Примерить Грампи Кэт"><i aria-hidden="true" style="background-position:-720px -432px"></i><strong>Грампи Кэт</strong><small>50 ₽</small></button></li>
 <li hidden><button type="button" data-hat="Попкэт" data-price="50" data-access="50 ₽" aria-label="Примерить Попкэт"><i aria-hidden="true" style="background-position:0px -486px"></i><strong>Попкэт</strong><small>50 ₽</small></button></li>
 <li hidden><button type="button" data-hat="Нян-кот" data-price="50" data-access="50 ₽" aria-label="Примерить Нян-кот"><i aria-hidden="true" style="background-position:-80px -486px"></i><strong>Нян-кот</strong><small>50 ₽</small></button></li>
@@ -182,7 +209,11 @@
 <li hidden><button type="button" data-hat="Happy Cat" data-price="50" data-access="50 ₽" aria-label="Примерить Happy Cat"><i aria-hidden="true" style="background-position:-720px -486px"></i><strong>Happy Cat</strong><small>50 ₽</small></button></li>
 <li hidden><button type="button" data-hat="Максвелл" data-price="50" data-access="50 ₽" aria-label="Примерить Максвелл"><i aria-hidden="true" style="background-position:0px -540px"></i><strong>Максвелл</strong><small>50 ₽</small></button></li>
 </ul></section>
-<section data-group="Пивной пак"><h2>Пивной пак</h2><ul>
+<section data-group="Пивной пак" data-collection="beer"><div class="collection-title"><h2 tabindex="-1">Пивной пак</h2>
+<a href="?collection=basic" data-collection-link="basic">← К базовым</a>
+</div>
+<fieldset class="collection-pack" data-collection-pack="Пивной пак" hidden><legend>Весь пак</legend><small>10 платных шляпок</small><button type="button" data-command="получить Пивной пак">Скопировать команду · <strong>1 200 ₽</strong></button><output aria-live="polite"></output><textarea hidden readonly aria-label="Команда для чата Twitch"></textarea></fieldset>
+<ul>
 <li hidden><button type="button" data-hat="Пенное" data-price="150" data-access="150 ₽" aria-label="Примерить Пенное"><i aria-hidden="true" style="background-position:-80px -540px"></i><strong>Пенное</strong><small>150 ₽</small></button></li>
 <li hidden><button type="button" data-hat="Тёмный стаут" data-price="150" data-access="150 ₽" aria-label="Примерить Тёмный стаут"><i aria-hidden="true" style="background-position:-160px -540px"></i><strong>Тёмный стаут</strong><small>150 ₽</small></button></li>
 <li hidden><button type="button" data-hat="Шпроты" data-price="150" data-access="150 ₽" aria-label="Примерить Шпроты"><i aria-hidden="true" style="background-position:-240px -540px"></i><strong>Шпроты</strong><small>150 ₽</small></button></li>
@@ -194,7 +225,11 @@
 <li hidden><button type="button" data-hat="Солёный огурец" data-price="150" data-access="150 ₽" aria-label="Примерить Солёный огурец"><i aria-hidden="true" style="background-position:-80px -594px"></i><strong>Солёный огурец</strong><small>150 ₽</small></button></li>
 <li hidden><button type="button" data-hat="Охотничьи колбаски" data-price="150" data-access="150 ₽" aria-label="Примерить Охотничьи колбаски"><i aria-hidden="true" style="background-position:-160px -594px"></i><strong>Охотничьи колбаски</strong><small>150 ₽</small></button></li>
 </ul></section>
-<section data-group="Новогодний пак"><h2>Новогодний пак</h2><ul>
+<section data-group="Новогодний пак" data-collection="new-year"><div class="collection-title"><h2 tabindex="-1">Новогодний пак</h2>
+<a href="?collection=basic" data-collection-link="basic">← К базовым</a>
+</div>
+<fieldset class="collection-pack" data-collection-pack="Новогодний пак" hidden><legend>Весь пак</legend><small>10 платных шляпок</small><button type="button" data-command="получить Новогодний пак">Скопировать команду · <strong>850 ₽</strong></button><output aria-live="polite"></output><textarea hidden readonly aria-label="Команда для чата Twitch"></textarea></fieldset>
+<ul>
 <li hidden><button type="button" data-hat="Колпак Деда Мороза" data-price="100" data-access="100 ₽" aria-label="Примерить Колпак Деда Мороза"><i aria-hidden="true" style="background-position:-240px -594px"></i><strong>Колпак Деда Мороза</strong><small>100 ₽</small></button></li>
 <li hidden><button type="button" data-hat="Подарок" data-price="100" data-access="100 ₽" aria-label="Примерить Подарок"><i aria-hidden="true" style="background-position:-480px -594px"></i><strong>Подарок</strong><small>100 ₽</small></button></li>
 <li hidden><button type="button" data-hat="Снежный шар" data-price="100" data-access="100 ₽" aria-label="Примерить Снежный шар"><i aria-hidden="true" style="background-position:-560px -594px"></i><strong>Снежный шар</strong><small>100 ₽</small></button></li>
@@ -206,7 +241,11 @@
 <li hidden><button type="button" data-hat="Космонавт" data-price="100" data-access="100 ₽" aria-label="Примерить Космонавт"><i aria-hidden="true" style="background-position:-240px -648px"></i><strong>Космонавт</strong><small>100 ₽</small></button></li>
 <li hidden><button type="button" data-hat="Ледяная корона" data-price="100" data-access="100 ₽" aria-label="Примерить Ледяная корона"><i aria-hidden="true" style="background-position:-320px -648px"></i><strong>Ледяная корона</strong><small>100 ₽</small></button></li>
 </ul></section>
-<section data-group="Сокровищница"><h2>Сокровищница</h2><ul>
+<section data-group="Сокровищница" data-collection="treasury"><div class="collection-title"><h2 tabindex="-1">Сокровищница</h2>
+<a href="?collection=basic" data-collection-link="basic">← К базовым</a>
+</div>
+<fieldset class="collection-pack" data-collection-pack="Сокровищница" hidden><legend>Весь пак</legend><small>10 платных шляпок</small><button type="button" data-command="получить Сокровищница">Скопировать команду · <strong>3 500 ₽</strong></button><output aria-live="polite"></output><textarea hidden readonly aria-label="Команда для чата Twitch"></textarea></fieldset>
+<ul>
 <li hidden><button type="button" data-hat="Золотая" data-price="500" data-access="500 ₽" aria-label="Примерить Золотая"><i aria-hidden="true" style="background-position:-640px -216px"></i><strong>Золотая</strong><small>500 ₽</small></button></li>
 <li hidden><button type="button" data-hat="Рубиновая" data-price="500" data-access="500 ₽" aria-label="Примерить Рубиновая"><i aria-hidden="true" style="background-position:-720px -216px"></i><strong>Рубиновая</strong><small>500 ₽</small></button></li>
 <li hidden><button type="button" data-hat="Бриллиантовая" data-price="500" data-access="500 ₽" aria-label="Примерить Бриллиантовая"><i aria-hidden="true" style="background-position:0px -270px"></i><strong>Бриллиантовая</strong><small>500 ₽</small></button></li>
@@ -218,7 +257,11 @@
 <li hidden><button type="button" data-hat="Аквамариновая" data-price="500" data-access="500 ₽" aria-label="Примерить Аквамариновая"><i aria-hidden="true" style="background-position:-480px -270px"></i><strong>Аквамариновая</strong><small>500 ₽</small></button></li>
 <li hidden><button type="button" data-hat="Чёрный бриллиант" data-price="500" data-access="500 ₽" aria-label="Примерить Чёрный бриллиант"><i aria-hidden="true" style="background-position:-560px -270px"></i><strong>Чёрный бриллиант</strong><small>500 ₽</small></button></li>
 </ul></section>
-<section data-group="Видеосалон 1"><h2>Видеосалон 1</h2><ul>
+<section data-group="Видеосалон 1" data-collection="video-1"><div class="collection-title"><h2 tabindex="-1">Видеосалон 1</h2>
+<a href="?collection=basic" data-collection-link="basic">← К базовым</a>
+</div>
+<fieldset class="collection-pack" data-collection-pack="Видеосалон 1" hidden><legend>Весь пак</legend><small>10 платных шляпок</small><button type="button" data-command="получить Видеосалон 1">Скопировать команду · <strong>1 200 ₽</strong></button><output aria-live="polite"></output><textarea hidden readonly aria-label="Команда для чата Twitch"></textarea></fieldset>
+<ul>
 <li hidden><button type="button" data-hat="Человек-паук" data-price="150" data-access="150 ₽" aria-label="Примерить Человек-паук"><i aria-hidden="true" style="background-position:-640px -270px"></i><strong>Человек-паук</strong><small>150 ₽</small></button></li>
 <li hidden><button type="button" data-hat="Фредди Крюгер" data-price="150" data-access="150 ₽" aria-label="Примерить Фредди Крюгер"><i aria-hidden="true" style="background-position:-720px -270px"></i><strong>Фредди Крюгер</strong><small>150 ₽</small></button></li>
 <li hidden><button type="button" data-hat="Дарт Вейдер" data-price="150" data-access="150 ₽" aria-label="Примерить Дарт Вейдер"><i aria-hidden="true" style="background-position:0px -324px"></i><strong>Дарт Вейдер</strong><small>150 ₽</small></button></li>
@@ -230,7 +273,11 @@
 <li hidden><button type="button" data-hat="Бэтмен" data-price="150" data-access="150 ₽" aria-label="Примерить Бэтмен"><i aria-hidden="true" style="background-position:-560px -324px"></i><strong>Бэтмен</strong><small>150 ₽</small></button></li>
 <li hidden><button type="button" data-hat="Сейлор Мун" data-price="150" data-access="150 ₽" aria-label="Примерить Сейлор Мун"><i aria-hidden="true" style="background-position:-720px -324px"></i><strong>Сейлор Мун</strong><small>150 ₽</small></button></li>
 </ul></section>
-<section data-group="Видеосалон 2"><h2>Видеосалон 2</h2><ul>
+<section data-group="Видеосалон 2" data-collection="video-2"><div class="collection-title"><h2 tabindex="-1">Видеосалон 2</h2>
+<a href="?collection=basic" data-collection-link="basic">← К базовым</a>
+</div>
+<fieldset class="collection-pack" data-collection-pack="Видеосалон 2" hidden><legend>Весь пак</legend><small>10 платных шляпок</small><button type="button" data-command="получить Видеосалон 2">Скопировать команду · <strong>1 200 ₽</strong></button><output aria-live="polite"></output><textarea hidden readonly aria-label="Команда для чата Twitch"></textarea></fieldset>
+<ul>
 <li hidden><button type="button" data-hat="Безликий" data-price="150" data-access="150 ₽" aria-label="Примерить Безликий"><i aria-hidden="true" style="background-position:0px -378px"></i><strong>Безликий</strong><small>150 ₽</small></button></li>
 <li hidden><button type="button" data-hat="Терминатор" data-price="150" data-access="150 ₽" aria-label="Примерить Терминатор"><i aria-hidden="true" style="background-position:-80px -378px"></i><strong>Терминатор</strong><small>150 ₽</small></button></li>
 <li hidden><button type="button" data-hat="Рафаэль" data-price="150" data-access="150 ₽" aria-label="Примерить Рафаэль"><i aria-hidden="true" style="background-position:-320px -378px"></i><strong>Рафаэль</strong><small>150 ₽</small></button></li>
@@ -242,7 +289,9 @@
 <li hidden><button type="button" data-hat="Картман" data-price="150" data-access="150 ₽" aria-label="Примерить Картман"><i aria-hidden="true" style="background-position:0px -432px"></i><strong>Картман</strong><small>150 ₽</small></button></li>
 <li hidden><button type="button" data-hat="Оптимус Прайм" data-price="150" data-access="150 ₽" aria-label="Примерить Оптимус Прайм"><i aria-hidden="true" style="background-position:-80px -432px"></i><strong>Оптимус Прайм</strong><small>150 ₽</small></button></li>
 </ul></section>
-<section data-group="Подписчики"><h2>Подписчики</h2><ul>
+<section data-group="Подписчики"><div class="collection-title"><h2 tabindex="-1">Подписчики</h2>
+</div>
+<ul>
 <li><button type="button" data-hat="Полумесяц" data-price="" data-access="Для подписчиков" aria-label="Примерить Полумесяц"><i aria-hidden="true" style="background-position:-160px 0px"></i><strong>Полумесяц</strong><small>Для подписчиков</small></button></li>
 <li><button type="button" data-hat="Комета" data-price="" data-access="Для подписчиков" aria-label="Примерить Комета"><i aria-hidden="true" style="background-position:-240px 0px"></i><strong>Комета</strong><small>Для подписчиков</small></button></li>
 <li><button type="button" data-hat="Сатурн" data-price="" data-access="Для подписчиков" aria-label="Примерить Сатурн"><i aria-hidden="true" style="background-position:-640px -54px"></i><strong>Сатурн</strong><small>Для подписчиков</small></button></li>
@@ -256,7 +305,9 @@
 <li><button type="button" data-hat="Сакура" data-price="" data-access="Для подписчиков" aria-label="Примерить Сакура"><i aria-hidden="true" style="background-position:-480px -108px"></i><strong>Сакура</strong><small>Для подписчиков</small></button></li>
 <li><button type="button" data-hat="Винил" data-price="" data-access="Для подписчиков" aria-label="Примерить Винил"><i aria-hidden="true" style="background-position:-560px -108px"></i><strong>Винил</strong><small>Для подписчиков</small></button></li>
 </ul></section>
-<section data-group="VIP"><h2>VIP</h2><ul>
+<section data-group="VIP"><div class="collection-title"><h2 tabindex="-1">VIP</h2>
+</div>
+<ul>
 <li><button type="button" data-hat="Опал" data-price="" data-access="Для VIP" aria-label="Примерить Опал"><i aria-hidden="true" style="background-position:-320px 0px"></i><strong>Опал</strong><small>Для VIP</small></button></li>
 <li><button type="button" data-hat="Корона" data-price="" data-access="Для VIP" aria-label="Примерить Корона"><i aria-hidden="true" style="background-position:-400px 0px"></i><strong>Корона</strong><small>Для VIP</small></button></li>
 <li><button type="button" data-hat="Витраж" data-price="" data-access="Для VIP" aria-label="Примерить Витраж"><i aria-hidden="true" style="background-position:-640px -108px"></i><strong>Витраж</strong><small>Для VIP</small></button></li>
@@ -270,7 +321,9 @@
 <li><button type="button" data-hat="Феникс" data-price="" data-access="Для VIP" aria-label="Примерить Феникс"><i aria-hidden="true" style="background-position:-480px -162px"></i><strong>Феникс</strong><small>Для VIP</small></button></li>
 <li><button type="button" data-hat="Затмение" data-price="" data-access="Для VIP" aria-label="Примерить Затмение"><i aria-hidden="true" style="background-position:-560px -162px"></i><strong>Затмение</strong><small>Для VIP</small></button></li>
 </ul></section>
-<section data-group="Модераторы"><h2>Модераторы</h2><ul>
+<section data-group="Модераторы"><div class="collection-title"><h2 tabindex="-1">Модераторы</h2>
+</div>
+<ul>
 <li><button type="button" data-hat="Дозор" data-price="" data-access="Для модераторов" aria-label="Примерить Дозор"><i aria-hidden="true" style="background-position:-480px 0px"></i><strong>Дозор</strong><small>Для модераторов</small></button></li>
 <li><button type="button" data-hat="Маяк" data-price="" data-access="Для модераторов" aria-label="Примерить Маяк"><i aria-hidden="true" style="background-position:-560px 0px"></i><strong>Маяк</strong><small>Для модераторов</small></button></li>
 <li><button type="button" data-hat="Радар" data-price="" data-access="Для модераторов" aria-label="Примерить Радар"><i aria-hidden="true" style="background-position:-640px -162px"></i><strong>Радар</strong><small>Для модераторов</small></button></li>
@@ -296,6 +349,7 @@
   </nav>
   <div class="actions">
     <button type="button" id="wear">Команда надевания</button>
+    <a id="preview-pack" class="pack-link" hidden><span></span><span aria-hidden="true">→</span></a>
     <button type="button" id="buy" hidden></button>
     <button type="button" id="gift" hidden>Команда для подарка по статусу</button>
   </div>
@@ -867,6 +921,9 @@ const bundleMembers={"Видеосалон": ["Безликий", "Бэтмен"
 const useLiveStock=false;
 
  const filter = document.querySelector('select[aria-label="Коллекция"]');
+ const sections = [...document.querySelectorAll('section[data-group]')];
+ const linkedCollections = new Map(sections.filter(section => section.dataset.collection)
+   .map(section => [section.dataset.collection, section]));
  const rubles = new Intl.NumberFormat('ru-RU');
  const priceLabel = price => rubles.format(price) + ' ₽';
  const pairPicker = document.querySelector('#pair-packs');
@@ -896,6 +953,7 @@ const useLiveStock=false;
  const wear = preview.querySelector('#wear');
  const buy = preview.querySelector('#buy');
  const gift = preview.querySelector('#gift');
+ const previewPack = preview.querySelector('#preview-pack');
  const previewStatus = preview.querySelector('output');
  const previewManual = preview.querySelector('textarea');
  const checkout = document.querySelector('#order-checkout');
@@ -935,6 +993,13 @@ const useLiveStock=false;
      const count = bundleSize(button.dataset.bundle);
      button.closest('li').hidden = !stock || !count;
      button.querySelector('small').textContent = count + ' шт. · ' + priceLabel(checkoutPrices[button.dataset.bundle]);
+   }
+   for (const panel of document.querySelectorAll('[data-collection-pack]')) {
+     const name = panel.dataset.collectionPack;
+     const count = bundleSize(name);
+     panel.hidden = !stock || !count;
+     panel.querySelector('small').textContent = count + ' платных шляпок';
+     panel.querySelector('strong').textContent = priceLabel(checkoutPrices[name]);
    }
    const currentName = preview.open ? preview.querySelector('h2').textContent : null;
    show();
@@ -1051,11 +1116,11 @@ const useLiveStock=false;
    if (canvas) target.append(canvas);
  }
  function show() {
-   for (const panel of document.querySelectorAll('section')) panel.hidden = panel.dataset.group !== filter.value;
+   for (const panel of sections) panel.hidden = panel.dataset.group !== filter.value;
    for (const card of document.querySelectorAll('button[data-hat][data-price]:not([data-price=""])')) {
      card.closest('li').hidden = !stock || closed(card.dataset.hat);
    }
-   cards = Array.from(document.querySelectorAll('section:not([hidden]) li:not([hidden]) button[data-hat]'));
+   cards = Array.from(document.querySelectorAll('section[data-group]:not([hidden]) li:not([hidden]) button[data-hat]'));
    for (const card of cards) {
      const image = card.querySelector('i');
      if (!image.querySelector('canvas')) paintHat(image, card.dataset.hat);
@@ -1083,12 +1148,32 @@ const useLiveStock=false;
    buy.textContent = hat.price ? 'Скопировать команду для Twitch' : '';
    gift.dataset.command = 'забрать ' + name;
    gift.hidden = !hat.price;
+   previewPack.hidden = !hat.sourcePack;
+   if (hat.sourcePack) {
+     previewPack.dataset.collectionLink = hat.sourceCollection;
+     previewPack.href = '?collection=' + hat.sourceCollection;
+     previewPack.querySelector('span').textContent = 'Открыть пак «' + hat.sourcePack + '»';
+   }
    previewStatus.textContent = '';
    previewManual.hidden = true;
  }
+ function openCatalogueCollection(slug, scroll) {
+   const section = linkedCollections.get(slug) ?? linkedCollections.get('basic');
+   filter.value = section.dataset.group;
+   show();
+   if (scroll) {
+     const heading = section.querySelector('h2');
+     heading.scrollIntoView({block: 'start'});
+     heading.focus({preventScroll: true});
+   }
+ }
  filter.addEventListener('change', show);
- if(new URLSearchParams(location.search).get('collection')==='meme-cats')filter.value='Мемные коты';
- show();
+ const collectionInUrl = () => new URLSearchParams(location.search).get('collection');
+ const initialCollection = collectionInUrl();
+ openCatalogueCollection(initialCollection, linkedCollections.has(initialCollection) && !location.hash);
+ window.addEventListener('popstate', () => {
+   openCatalogueCollection(collectionInUrl(), false);
+ });
  if (location.hash.startsWith('#order=')) showCheckout();
  else updateStock();
  setInterval(updateStock, 30_000);
@@ -1113,6 +1198,18 @@ const useLiveStock=false;
    }
  });
  document.addEventListener('click', async event => {
+   const collection = event.target.closest('a[data-collection-link]');
+   if (collection && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+     event.preventDefault();
+     if (preview.open) preview.close();
+     const slug = collection.dataset.collectionLink;
+     const url = new URL(location.href);
+     url.searchParams.set('collection', slug);
+     url.hash = '';
+     if (url.href !== location.href) history.pushState(null, '', url);
+     openCatalogueCollection(slug, true);
+     return;
+   }
    const card = event.target.closest('button[data-hat]');
    if (card && cards.includes(card)) {
      render(cards.indexOf(card));
